@@ -1,0 +1,113 @@
+.wrap { padding-top:2rem; color:var(--text); }
+h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
+
+/* Nye styles: hero/banner og dekor */
+.hero {
+  height: 420px;
+  background: url('../../assets/Baggrunds billede.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* stor ramme-boks over billedet */
+.banner {
+  background: rgba(28,28,28,0.95);
+  color: #e6d9b8;
+  max-width: 920px;
+  width: calc(100% - 48px);
+  padding: 36px 48px;
+  border: 10px solid #6b5a44; /* ydre ramme farve */
+  box-shadow: 0 8px 0 rgba(0,0,0,0.45);
+  position: relative;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+}
+
+/* dekorative bolde i hjørner */
+.banner::before,
+.banner::after,
+.banner > .corner-left,
+.banner > .corner-right {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #e6d9b8;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+.banner::before { top: 14px; left: 18px; }
+.banner::after  { top: 14px; right: 18px; }
+/* nederste punkter - bruger ekstra elementer når nødvendigt */
+.banner .corner-left { bottom: 14px; left: 18px; }
+.banner .corner-right { bottom: 14px; right: 18px; }
+
+/* titel styling i banner */
+.bannerTitle {
+  font-size: 56px;
+  letter-spacing: 3px;
+  margin: 0 0 10px 0;
+  line-height: 1;
+  color: #e6d9b8;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* undertekst i banner */
+.bannerSub {
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(230,217,184,0.9);
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: .95;
+}
+
+/* navigation strip under banner (styling reference) */
+.navStrip {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding: 18px 0;
+  border-bottom: 6px solid rgba(0,0,0,0.4);
+  margin-top: 18px;
+}
+.navStrip a {
+  color: #d9cfa8;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.navStrip a.active {
+  text-decoration: underline;
+}
+
+/* Timeline centerline */
+.timeline {
+  padding: 48px 0 120px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: #cbbf8f;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+}
+
+/* responsiv / mobil justeringer */
+@media (max-width: 768px) {
+  .hero { height: 320px; }
+  .banner { padding: 22px; }
+  .bannerTitle { font-size: 36px; }
+  .bannerSub { font-size: 14px; }
+  .navStrip { gap: 18px; padding: 12px 0; }
+  .timeline::before { left: 40px; transform: none; }
+}
