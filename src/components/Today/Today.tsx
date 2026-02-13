@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import EventList from '../EventList/EventList';
 import styles from './Today.module.scss';
-import bg from '../../assets/Baggrunds billede.jpg'; 
+import Navbar from '../Navbar/Navbar';
 
+// Side: viser dagens historiske begivenheder
 const Today: React.FC = () => {
+  // Beregn dagens dato (måned/dag)
   const today = new Date();
   const month = today.getMonth() + 1;
   const day = today.getDate();
+
+  // State: begivenheder og indlæsningsstatus
   const [events, setEvents] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Hent data for dagens dato fra API
   useEffect(() => {
     setLoading(true);
     fetch(`https://history.muffinlabs.com/date/${month}/${day}`)
@@ -20,18 +25,13 @@ const Today: React.FC = () => {
       }).catch(() => setLoading(false));
   }, [month, day]);
 
+  // Hjælper til at padde tal med 0
   const padded = (n: number) => n.toString().padStart(2, '0');
 
   return (
     <div className={styles.wrap}>
-      <div
-        className={styles.hero}
-        style={{
-          backgroundImage: `url(${bg})`,
-          backgroundPosition: 'center',
-          backgroundSize: 'cover',
-        }}
-      >
+      {/* Hero + banner med dato */}
+      <div className={styles.hero}>
         <div className={styles.banner}>
           <span className={styles['corner-left']} />
           <span className={styles['corner-right']} />
@@ -44,6 +44,10 @@ const Today: React.FC = () => {
         </div>
       </div>
 
+      {/* Navigation under hero */}
+      <Navbar />
+
+      {/* Tidslinje med lazy-load liste */}
       <section className={styles.timeline}>
         {loading ? <p className={styles.loading}>Loading...</p> : <EventList items={events} />}
       </section>

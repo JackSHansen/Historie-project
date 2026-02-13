@@ -1,5 +1,36 @@
-.app { min-height:100vh; background:var(--bg); color:var(--text); }
+@import url('https://fonts.googleapis.com/css2?family=Limelight&family=Linden+Hill:ital@0;1&display=swap');
+
+.app { min-height:100vh; background:var(--bg); color:var(--text); font-family: var(--font-body); }
 .main { padding:2rem; max-width:1100px; margin:0 auto; }
-:root { --bg:#0f0f0f; --text:#e6d9b8; }
-.light { --bg:#faf7f0; --text:#222; }
-.dark { --bg:#0f0f0f; --text:#e6d9b8; }
+:root {
+  --bg:#0f0f0f;
+  --text:#e6d9b8;
+  --accent:#cbbf8f;
+  --frame:#6b5a44;
+  --panel-bg:rgba(28,28,28,0.95);
+  --panel-text:#e6d9b8;
+  --nav-bg:rgba(0,0,0,0.4);
+  --hero-bg: url('../../assets/Baggrunds billede.jpg');
+  --font-title: 'Limelight', serif;
+  --font-body: 'Linden Hill', serif;
+}
+:global(.light) {
+  --bg:#F5F5F5;
+  --text:#151515;
+  --panel-bg:#ffffff;
+  --panel-text:#695E48;
+  --nav-bg:rgba(0,0,0,0.08);
+  --accent:#D29E62;
+  --frame:#695E48;
+  --hero-bg: url('../../assets/hero-light.jpg');
+}
+:global(.dark) {
+  --bg:#151515;
+  --text:#F5F5F5;
+  --panel-bg:rgba(31,31,31,0.96);
+  --panel-text:#FFE9BF;
+  --nav-bg:rgba(0,0,0,0.35);
+  --accent:#D29E62;
+  --frame:#695E48;
+  --hero-bg: url('../../assets/Baggrunds billede.jpg');
+}

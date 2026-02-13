@@ -1,31 +1,35 @@
 .wrap { padding-top:2rem; color:var(--text); }
 h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
 
-/* Nye styles: hero/banner og dekor */
 .hero {
   height: 420px;
-  background: url('../../assets/Baggrunds billede.jpg') center/cover no-repeat;
+  background: var(--hero-bg) center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
 
-/* stor ramme-boks over billedet */
+:global(.light) .hero {
+  background-image: url('../../assets/hero-light.jpg'), url('../../assets/Baggrunds billede.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
 .banner {
-  background: rgba(28,28,28,0.95);
-  color: #e6d9b8;
+  background: var(--panel-bg);
+  color: var(--panel-text);
   max-width: 920px;
   width: calc(100% - 48px);
   padding: 36px 48px;
-  border: 10px solid #6b5a44; /* ydre ramme farve */
+  border: 10px solid var(--frame);
   box-shadow: 0 8px 0 rgba(0,0,0,0.45);
   position: relative;
   text-align: center;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-body);
 }
 
-/* dekorative bolde i hjørner */
 .banner::before,
 .banner::after,
 .banner > .corner-left,
@@ -34,38 +38,34 @@ h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
   position: absolute;
   width: 18px;
   height: 18px;
-  background: #e6d9b8;
+  background: var(--accent);
   border-radius: 50%;
   box-shadow: 0 2px 0 rgba(0,0,0,0.2);
 }
 .banner::before { top: 14px; left: 18px; }
 .banner::after  { top: 14px; right: 18px; }
-/* nederste punkter - bruger ekstra elementer når nødvendigt */
 .banner .corner-left { bottom: 14px; left: 18px; }
 .banner .corner-right { bottom: 14px; right: 18px; }
 
-/* titel styling i banner */
 .bannerTitle {
   font-size: 56px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   margin: 0 0 10px 0;
   line-height: 1;
-  color: #e6d9b8;
-  text-transform: uppercase;
-  font-weight: 700;
+  color: var(--panel-text);
+  font-family: var(--font-title);
+  font-weight: 400;
 }
 
-/* undertekst i banner */
 .bannerSub {
   max-width: 720px;
   margin: 0 auto;
-  color: rgba(230,217,184,0.9);
+  color: color-mix(in oklab, var(--panel-text), transparent 15%);
   font-size: 15px;
   line-height: 1.6;
   opacity: .95;
 }
 
-/* navigation strip under banner (styling reference) */
 .navStrip {
   display: flex;
   justify-content: center;
@@ -84,7 +84,31 @@ h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
   text-decoration: underline;
 }
 
-/* Timeline centerline */
+.dateBtn {
+  background: none;
+  border: none;
+  color: #e6d9b8;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.dateBtn:hover { text-decoration: underline; }
+
+.inlineInput {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #cbbf8f;
+  color: #e6d9b8;
+  font: inherit;
+  text-align: center;
+  outline: none;
+  min-width: 140px;
+}
+
+@media (max-width: 768px) {
+  .inlineInput { min-width: 120px; }
+}
+
 .timeline {
   padding: 48px 0 120px;
   position: relative;
@@ -95,19 +119,22 @@ h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
   content: '';
   position: absolute;
   width: 4px;
-  background: #cbbf8f;
+  background: var(--accent);
   height: 100%;
   left: 50%;
   transform: translateX(-50%);
   top: 0;
 }
 
-/* responsiv / mobil justeringer */
 @media (max-width: 768px) {
   .hero { height: 320px; }
   .banner { padding: 22px; }
   .bannerTitle { font-size: 36px; }
   .bannerSub { font-size: 14px; }
   .navStrip { gap: 18px; padding: 12px 0; }
-  .timeline::before { left: 40px; transform: none; }
+  .timeline::before {
+    left: auto;
+    right: 40px;
+    transform: none;
+  }
 }

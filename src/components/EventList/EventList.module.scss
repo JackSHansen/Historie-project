@@ -1,2 +1,91 @@
-.list { display:flex; flex-direction:column; gap:1.2rem; padding:2rem 0; }
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.timelineRow {
+  position: relative;
+  min-height: 40px;
+}
+
+.timelineRow::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 1.2rem;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+.left::after,
+.right::after {
+  content: '';
+  position: absolute;
+  top: calc(1.2rem + 8px);
+  transform: translateY(-50%);
+  height: 3px;
+  background: var(--accent);
+}
+
+.left::after {
+  left: calc(50% - 80px);
+  width: 68px;
+}
+
+.right::after {
+  left: calc(50% + 12px);
+  width: 68px;
+}
+
+.left article {
+  width: calc(50% - 80px);
+  margin-left: 0;
+  margin-right: auto;
+  padding-right: 0;
+  border: none;
+}
+.right article {
+  width: calc(50% - 80px);
+  margin-left: auto;
+  margin-right: 0;
+  padding-left: 0;
+  border: none;
+}
+
 .loading { text-align:center; color:var(--text); opacity:.7; }
+
+@media (max-width: 768px) {
+  .timelineRow::before {
+    left: auto;
+    right: 40px;
+    transform: none;
+    top: 1.2rem;
+  }
+
+  .left::after,
+  .right::after {
+    right: calc(40px + 12px);
+    width: 68px;
+    top: calc(1.2rem + 8px);
+    transform: translateY(-50%);
+    left: auto;
+  }
+
+  .left article,
+  .right article {
+    width: calc(100% - 140px);
+    margin-right: 140px;
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border: none;
+    text-align: center;
+  }
+}

@@ -1,4 +1,4 @@
-.item { display:flex; flex-direction:column; gap:.4rem; border-left:2px solid rgba(230,217,184,0.2); padding-left:1rem; }
+.item { display:flex; flex-direction:column; gap:.4rem; padding-left:0; }
 .year { font-weight:700; color:var(--text); }
 .text { color:var(--text); opacity:.9; }
 .read { color:var(--text); text-decoration:underline; font-size:.9rem; }
